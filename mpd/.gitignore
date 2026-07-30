@@ -1,0 +1,13 @@
+# Maven
+log/
+target/
+
+# Java class files
+*.class
+*.jar
+# Excepción para la librería fundamental
+!**/rt.jar
+
+# Netbeans: Archivos de configuracion
+nb-configuration.xml
+nbactions.xml

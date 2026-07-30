@@ -1,0 +1,50 @@
+<html xmlns:jsp="http://java.sun.com/JSP/Page" 
+xmlns:c="http://java.sun.com/jsp/jstl/core" 
+xmlns:tiles="http://tiles.apache.org/tags-tiles" 
+xmlns:spring="http://www.springframework.org/tags" xmlns:util="urn:jsptagdir:/WEB-INF/tags/util" >  
+    <jsp:directive.page contentType="text/html;charset=UTF-8" />
+    <jsp:directive.page pageEncoding="UTF-8" />
+    <jsp:directive.page session="false"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    <jsp:output doctype-root-element="HTML" doctype-system="about:legacy-compat" />
+    <spring:eval expression="@applicationProps['resources.version']" var="resourceVersion"/>
+    <c:set var="ctx" value="${pageContext.request.contextPath}" scope="request" />
+     <c:set var="resourceURL" value="resources-${resourceVersion}" scope="request"/>
+    <head>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                /* Reemplaza 'tu-imagen.jpg' por la ruta real de tu imagen */
+                background-image: url('${resourceURL}/images/fondo.jpeg'); 
+                
+                /* Asegura que la imagen cubra todo el espacio sin deformarse */
+                background-size: 100% 100%; 
+                
+                /* Evita que la imagen se repita */
+                background-repeat: no-repeat; 
+                
+                /* Fija la imagen para que no se desplace al hacer scroll */
+                background-attachment: fixed; 
+                
+                /* Centra la imagen */
+                background-position: center center; 
+                
+                /* Asegura que el body tenga al menos el alto de la pantalla */
+                min-height: 100vh; 
+            }
+        </style>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <link rel="shortcut icon" type="image/x-icon" href="${resourceURL}/images/favicon.ico" />
+        <util:load-scripts />
+    <title><spring:message code="application_name"/>::<tiles:insertAttribute name="title" ignore="true" /></title>
+    </head>
+    <body>
+        <div id="page">
+            <tiles:insertAttribute name="header" ignore="true" />
+            <tiles:insertAttribute name="body" ignore="true" />
+            <tiles:insertAttribute name="footer" ignore="true" />
+        </div>
+    </body>
+</html>
